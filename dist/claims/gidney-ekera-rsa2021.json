@@ -1,0 +1,680 @@
+{
+  "schema_version": "1.0",
+  "id": "gidney-ekera-rsa2021",
+  "title": "RSA-2048 factoring resource estimate with windowed arithmetic, coset representation, and oblivious carry runways (Gidney and Ekerå, 2021)",
+  "short_title": "RSA-2048 resource estimate (Gidney & Ekerå 2021)",
+  "headline": "A 2048-bit RSA integer could be factored in about 8 hours with about 20 million noisy qubits.",
+  "claim_type": "literature_resource_estimate",
+  "domain": "cryptanalysis",
+  "taxonomy": "application",
+  "source": {
+    "type": "journal_article",
+    "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+    "authors": [
+      "Craig Gidney",
+      "Martin Ekerå"
+    ],
+    "author_list_complete": true,
+    "year": 2021,
+    "venue": {
+      "name": "Quantum",
+      "volume": "5",
+      "article": "433"
+    },
+    "doi": "10.22331/q-2021-04-15-433",
+    "arxiv": "1905.09749v3"
+  },
+  "assertion": {
+    "what_is_claimed": "Factoring a 2048-bit RSA integer with Ekerå and Håstad's algorithm, using windowed arithmetic, the coset representation of modular integers, and oblivious carry runways, takes about 2.7e9 Toffoli gates per run; on a planar grid of qubits with nearest-neighbour connectivity, a physical gate error rate of 1e-3, a 1 µs surface-code cycle, and a 10 µs reaction time, it costs about 20 million physical qubits and about 8 hours, including repeated runs.",
+    "workload": {
+      "system": "RSA-2048 (2048-bit modulus), factored through Ekerå and Håstad's short discrete logarithm in a single run",
+      "target_observable": "factors of a 2048-bit RSA integer",
+      "target_precision": {
+        "value": 0.01,
+        "unit": "dimensionless",
+        "locator": "Sec. 2.1, p. 5; Sec. 3.2, p. 16",
+        "note": "Factoring has no numerical precision target. This is the paper's bound on the classical post-processing failing to recover the factors from a correct run (\"at least 99%\" success), recorded because the schema requires a target."
+      }
+    },
+    "method": "Ekerå–Håstad short discrete logarithm; windowed modular exponentiation in the coset representation with oblivious carry runways, Cuccaro ripple-carry adders and table lookups; semi-classical Fourier transform",
+    "architecture_assumed": "Surface code with lattice surgery on a planar grid; Gidney–Fowler CCZ factories with AutoCCZ fixups; reaction-limited ripple-carry additions running in parallel runway pieces and code-depth-limited lookups (Secs. 2.10-2.14)"
+  },
+  "assumptions_as_reported": {
+    "physical_error_rate": {
+      "value": 0.001,
+      "unit": "dimensionless",
+      "locator": "Abstract, p. 1; Table 2, p. 3"
+    },
+    "surface_code_cycle_time": {
+      "value": 1e-06,
+      "unit": "seconds",
+      "locator": "Abstract, p. 1; Table 2, p. 3"
+    },
+    "reaction_time": {
+      "value": 1e-05,
+      "unit": "seconds",
+      "locator": "Abstract, p. 1; Table 2, p. 3",
+      "note": "Time for the control system to trigger a logical measurement, decode it, and choose the next measurement basis (Appendix B.1, p. 30)"
+    },
+    "connectivity": {
+      "value": "planar grid with nearest-neighbour connectivity",
+      "locator": "Abstract, p. 1; Table 2, p. 3"
+    },
+    "modulus_bits": {
+      "value": 2048,
+      "unit": "bits",
+      "locator": "Title; Table 3, p. 16"
+    },
+    "exponent_qubits": {
+      "value": "n_e = 3(n/2 - 1) - 40",
+      "locator": "Table 3, p. 16",
+      "note": "Ekerå–Håstad's algorithm with a single run (Sec. 3.2)"
+    },
+    "exponent_window": {
+      "value": 5,
+      "unit": "bits",
+      "locator": "Table 3, n = 2048 row, p. 16"
+    },
+    "multiplication_window": {
+      "value": 5,
+      "unit": "bits",
+      "locator": "Table 3, n = 2048 row, p. 16"
+    },
+    "runway_separation": {
+      "value": 1024,
+      "unit": "bits",
+      "locator": "Table 3, n = 2048 row, p. 16"
+    },
+    "padding_offset": {
+      "value": 4,
+      "unit": "bits",
+      "locator": "Table 3, n = 2048 row, p. 16",
+      "note": "delta_off, with c_pad = 2 lg n + lg n_e + delta_off (Secs. 2.8 and 3.1)"
+    },
+    "code_distance": {
+      "value": 27,
+      "unit": "count",
+      "locator": "Table 3, n = 2048 row, p. 16"
+    },
+    "level1_code_distance": {
+      "value": 15,
+      "unit": "count",
+      "locator": "Table 3, n = 2048 row, p. 16",
+      "note": "Distance used inside the distillation factories, from the ancillary script; the text's hand calculation (Secs. 2.10-2.14) uses 17"
+    },
+    "ccz_factories": {
+      "value": 28,
+      "unit": "count",
+      "locator": "Table 2, p. 3; Sec. 2.10, p. 11",
+      "note": "Fourteen per runway piece, two pieces"
+    },
+    "physical_qubits_per_logical_qubit": {
+      "value": "2(d + 1)^2",
+      "locator": "Sec. 1.1, p. 2; Sec. 2.14, p. 13; Fig. 8, p. 14"
+    },
+    "logical_error_rate_per_cycle": {
+      "value": "10^-ceil(d/2 + 1) per logical qubit per surface-code cycle at a 1e-3 gate error rate",
+      "locator": "Sec. 2.13, p. 13"
+    },
+    "retry_risk": {
+      "value": 0.31,
+      "unit": "dimensionless",
+      "locator": "Table 3, n = 2048 row, p. 16"
+    },
+    "post_processing_success": {
+      "value": "at least 99% from a correct run",
+      "locator": "Sec. 2.1, p. 5; Sec. 3.2, p. 16"
+    },
+    "qec_scheme": {
+      "value": "surface code",
+      "locator": "Sec. 1.1, p. 2"
+    }
+  },
+  "assessment": {
+    "reproduction_status": "fully_reproduced",
+    "summary_plain": "QAC built the paper's modular exponentiation as a Q# circuit, checked it on small instances, and counted it at full size with Table 3's parameters: 2.69 × 10⁹ Toffoli gates per run, against the paper's 2.7 × 10⁹. The cost model of the authors' script, which produced the headline, rebuilt as code and applied to those counts, gives 19.25 million physical qubits and an expected 7.3 hours, against the paper's rounded 20 million and 8 hours.",
+    "what_this_shows": [
+      "The construction of Section 2, built as a circuit, computes modular exponentiations exactly on every small instance checked, and order finding with it lands on the ideal frequency peaks, so the arithmetic keeps the phases Shor's algorithm needs.",
+      "At full size with Table 3's parameters, the circuit needs a fraction of a percent fewer Toffolis than the authors' script, and the record accounts for the difference part by part (lookup uncomputation, adders, the number of lookup additions, and steps the script leaves out).",
+      "The authors' cost model, rebuilt as code, returns the script's outputs from the script's inputs. Applied to the circuit's counts, its runtime and retry risk land within 1% of the script's; its qubit count equals the script's by construction, since the layout depends only on the register sizes.",
+      "The paper's headline figures are the script's 19.25 million qubits and 7.31 expected hours, rounded up to 20 million and 8 hours.",
+      "The text's simplified layout at level-1 distance 17 reproduces the paper's own hand estimate of about 23 million qubits (Sec. 2.14).",
+      "The QDK resource estimator, choosing freely, selects the same code distance as Table 3."
+    ],
+    "what_this_does_not_show": [
+      "The qubit count is not an independent check of the paper's layout; it follows from the same footprint formulas applied to the same register sizes.",
+      "The CCZ factory itself is not rebuilt or simulated; its footprint and per-state error are taken from the script's formulas, which follow the spreadsheet of Gidney and Fowler (2019). The text's distillation figure for level-1 distance 17 (Sec. 2.12) is about ten times the script's.",
+      "The runtime depends on reaction-limited additions running in parallel runway pieces; the QDK estimator, which runs Toffolis one after another without a reaction time, gives a runtime several times longer, so the 8-hour figure is specific to that architecture.",
+      "The QDK estimator's qubit count is not evidence for the headline; its layout differs and its closeness to 20 million is coincidental.",
+      "No logical-qubit comparison is made, because the paper prints only an asymptotic expression for it.",
+      "The full-size circuit is counted, not simulated; the end-to-end order-finding check uses a small modulus and a single runway piece, so runways are checked only on computational basis states."
+    ],
+    "findings": [
+      {
+        "aspect": "toffoli_count",
+        "verdict": "matches",
+        "note": "Counted from the built circuit with Table 3's parameters; Table 1's figure is per run and rounded to two significant figures. The circuit is a fraction of a percent below the authors' script, for reasons the reproduction record lists."
+      },
+      {
+        "aspect": "physical_qubits",
+        "verdict": "matches",
+        "note": "The authors' cost model rebuilt as code gives the script's 19.25 million, which the paper rounds up to 20 million. The agreement follows from the same layout formulas at the same register sizes; the text's own layout reproduces Sec. 2.14's hand estimate of about 23 million."
+      },
+      {
+        "aspect": "runtime_seconds",
+        "verdict": "matches",
+        "note": "The authors' timing and error model applied to the circuit's counts, within 1% of the script's 7.31 expected hours, which the title rounds up to 8 hours; the rounding is most of the ratio to the title."
+      },
+      {
+        "aspect": "code_distance",
+        "verdict": "not_compared",
+        "note": "Imposed from Table 3 in both rebuilt models; the QDK estimator, choosing freely over the paper's search range, selects the same distance."
+      },
+      {
+        "aspect": "logical_qubits",
+        "verdict": "not_compared",
+        "note": "The paper prints only the expression 3n + 0.002n lg n; the circuit's peak is recorded in results.json and broken down in the reproduction record."
+      }
+    ],
+    "classical_status": "not_solved_classically_at_target_accuracy",
+    "classical_status_note": "No 2048-bit RSA integer has been publicly factored by classical means."
+  },
+  "review": {
+    "prepared_by": [
+      {
+        "name": "Siya Mehta",
+        "affiliation": "PlexTech, UC Berkeley",
+        "github": "siyamehta12"
+      }
+    ],
+    "reviewed_by": [],
+    "approved_by": [],
+    "information_cutoff": "2026-12-03"
+  },
+  "publication": {
+    "status": "review"
+  },
+  "links": [
+    {
+      "label": "Publication (DOI)",
+      "url": "https://doi.org/10.22331/q-2021-04-15-433"
+    },
+    {
+      "label": "Publication (arXiv), with the ancillary estimate_costs.py",
+      "url": "https://arxiv.org/abs/1905.09749v3"
+    },
+    {
+      "label": "Gidney and Fowler (2019), the CCZ factory (the paper's Ref. 36)",
+      "url": "https://doi.org/10.22331/q-2019-04-30-135"
+    },
+    {
+      "label": "Gidney (2019), approximate encoded permutations and piecewise quantum adders (the paper's Ref. 33)",
+      "url": "https://arxiv.org/abs/1905.08488"
+    },
+    {
+      "label": "QDK (Q# and the resource estimator)",
+      "url": "https://github.com/microsoft/qdk"
+    }
+  ],
+  "reported": {
+    "figures": {
+      "toffoli_count": {
+        "value": 2700000000,
+        "unit": "count",
+        "locator": "Table 1, p. 3, row (ours) 2019, n = 2048",
+        "qualifier": "rounded",
+        "note": "Stated as 2.7 in the column \"Toffoli+T/2 Count (billions)\". Per run: Appendix A.1 and A.2 (pp. 28-29) say this column is not adjusted for the chance of retrying, and that the concrete values come from the ancillary file estimate_costs.py. The abstract gives the expression 0.3n^3 + 0.0005n^3 lg n, an approximate upper bound that assumes n_e = 1.5n (Sec. 2.8, p. 9); Sec. 2.12 (p. 13) says about 3 billion CCZ states must be distilled."
+      },
+      "physical_qubits": {
+        "value": 20000000,
+        "unit": "count",
+        "locator": "Title; Table 2, p. 3; Table 3, n = 2048 row, p. 16",
+        "qualifier": "rounded",
+        "note": "Stated as 20 million (title), 20 million (Table 2, \"(ours) 2019 (parallel)\") and 20 megaqubits (Table 3). These are the ancillary script estimate_costs.py's 19.25 megaqubits, which its table formatting rounds up to two significant figures. Sec. 2.14 (p. 13) works the layout through by hand at about 23 million (226 x 63 x 1568 = 22.3 million, rounded up) and explains that the title's figure comes from the script, which uses a level-1 code distance of 15 instead of 17."
+      },
+      "runtime_seconds": {
+        "value": 28800,
+        "unit": "seconds",
+        "locator": "Title",
+        "qualifier": "approximate",
+        "note": "Stated as 8 hours, including repeated runs. Table 3 (p. 16) gives 5.1 hours per run with a 31% retry risk; these are the script's 5.046 hours and 30.98% rounded up, and they give 7.31 hours (0.305 days) expected, which the title rounds up to 8 hours. Table 2 (p. 3) gives 0.31 days. Sec. 2.11 (p. 11) estimates about 7 hours for one run with simplified parameters."
+      },
+      "code_distance": {
+        "value": 27,
+        "unit": "count",
+        "locator": "Table 3, n = 2048 row, p. 16",
+        "note": "The level-2 distance used for computation (d2). Distillation uses a level-1 distance of 15 (Table 3). Secs. 2.10-2.14 also use 27, with a level-1 distance of 17."
+      }
+    },
+    "notes": [
+      "Transcribed from Gidney and Ekerå, How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits, Quantum 5, 433 (2021). Page numbers follow the published PDF, which has the same text and pagination as arXiv:1905.09749v3.",
+      "No logical-qubit figure is recorded. The paper gives only the expression 3n + 0.002n lg n (abstract; Table 1) and prints no value at n = 2048, and the registry records only printed values. The reproduction's peak logical qubit count is in results.json and is not compared.",
+      "The physical-qubit and runtime figures are the title's headline figures; the more detailed values behind them are in the notes above."
+    ]
+  },
+  "reproductions": [
+    {
+      "id": "qsharp-modexp-qre-2026-11",
+      "tool": {
+        "name": "A Q# circuit for the paper's modular exponentiation, the authors' cost model and the text's layout rebuilt as code, and the QDK resource estimator",
+        "role": "The notebook builds the windowed modular exponentiation of Section 2 as a Q# circuit (coset representation, oblivious carry runways with the runway reduction of Fig. 3, Cuccaro adders confined to each runway piece, table lookups with measurement-based uncomputation, and the semi-classical Fourier transform). It checks the circuit by simulation on small instances: the whole exponentiation exactly against modular powers, the superposed initialization against an exact classical count, and order finding end to end against the ideal frequency distribution. It counts the circuit at full size with Table 3's parameters. The cost model of the authors' script, which produced the headline, is rebuilt as code and applied to those counts; the text's simplified layout (Secs. 2.10-2.14) is rebuilt too, as a secondary scenario. The QDK resource estimator checks the code distance. The authors' ancillary script is downloaded, checked against a pinned SHA-256, and rerun as a cross-check only.",
+        "url": "https://github.com/microsoft/qdk"
+      },
+      "headline_scenario": "script-model-rebuilt",
+      "scenarios": {
+        "script-model-rebuilt": {
+          "label": "The authors' cost model (estimate_costs.py), rebuilt",
+          "description": "The model of the ancillary script that produced Table 3 and the title (Sec. 2.14), rebuilt as code in script_model.py, each function citing the script function and lines it follows, and applied to the circuit's counts. Level-1 distance 15 and level-2 distance 27 (Table 3). Each runway piece holds seven pairs of 13 x 7 CCZ factories, enough to keep up with a reaction-limited adder, and is 99 patches wide and 62 rows tall: two factory rows, fixup boxes, the adder, routing, and three registers of c_sep + c_pad qubits; 2(d+1)^2 physical qubits per patch. Each lookup addition takes one reaction time per sequential Toffoli of one piece's adder (pieces in parallel) and d/2 cycles per Toffoli of the circuit's lookup and of its uncomputation; the circuit's runway reductions, which the script leaves out, are timed as reaction-limited additions. Topological error over the non-factory patches, the script's per-state distillation error times the circuit's Toffolis, the approximation error as the script computes it, and a 1% post-processing failure combine assuming independence; the expected runtime divides the time per run by the chance a run succeeds. Given the script's own inputs, the rebuilt model returns the script's qubit count and errors exactly and its time to within the script's rounding to whole microseconds. The qubit count depends on the circuit only through its piece size (c_sep + c_pad), so its agreement with the script follows by construction; the runtime and retry risk depend on the circuit's counts. The error budget is Table 3's 31% retry risk for this configuration, which the script rounds up from 30.98%; the paper pays for failures by repeating runs, so it is a reference point, not a constraint the model enforces. The comparison table uses this scenario.",
+          "references": [
+            {
+              "label": "Gidney and Ekerå (2021), ancillary file estimate_costs.py",
+              "url": "https://arxiv.org/src/1905.09749v3/anc/estimate_costs.py"
+            },
+            {
+              "label": "Gidney and Fowler (2019), efficient magic state factories with a catalyzed CCZ to 2T transformation",
+              "url": "https://doi.org/10.22331/q-2019-04-30-135"
+            }
+          ]
+        },
+        "text-layout-rebuilt": {
+          "label": "The text's layout at level-1 distance 17, rebuilt",
+          "description": "Reproduces Sec. 2.14's hand estimate: 226 x 63 patches times 1568 physical qubits, which the paper prints as approximately 23 million. The text works the layout through with simplified, rounded-up parameters at level-1 distance 17 (Sec. 2.10: fourteen 15 x 8 factories per piece in two rows, 33 rows of operating area and about 30 rows of registers) and says its result disagrees with the title for that reason. physical_layout.py implements that text with each constant's locator, and the notebook applies its timing (Sec. 2.11) and error model (Secs. 2.9, 2.12, 2.13) to the circuit's counts. As in the headline scenario, the qubit count depends only on c_sep + c_pad. The distillation error scales Sec. 2.12's 6.4% for about 3 billion CCZ states. The error budget recorded is Table 3's 31%, for reference only; Table 3 is the script's configuration, not this one.",
+          "references": [
+            {
+              "label": "Gidney and Fowler (2019), flexible layout of surface code computations using AutoCCZ states",
+              "url": "https://arxiv.org/abs/1905.08916"
+            }
+          ]
+        },
+        "qre-cultivation-ccx": {
+          "label": "QDK resource estimator, cultivation and CCX factories",
+          "description": "A check of the code distance. One run is the circuit's Toffoli count executed one after another on its peak logical qubits, with Toffolis consumed as CCX magic states through lattice surgery and Toffoli states from magic state cultivation followed by the 8T-to-CCX factory of Gidney, Shutty, and Jones (2024), as in the other factoring record. The estimator chooses the code distance itself, searching the paper's range, and picks the same distance as Table 3. Its qubit count is not a check on the headline: its layout about doubles the logical qubits (the ratio to the circuit's peak is printed in the notebook) and its factories are a fraction of a percent of the total, so the closeness to 20 million is coincidental; with the estimator's other factory models (Litinski 2019; round-based distillation) the count is about the same. It has no reaction time and no parallel runway pieces, so its runtime is not comparable. Its per-run error budget is the topological and distillation error of the headline scenario; the expected runtime also accounts for the approximation and post-processing failures.",
+          "references": [
+            {
+              "label": "Gidney, Shutty, and Jones (2024), magic state cultivation",
+              "url": "https://arxiv.org/abs/2409.17595"
+            }
+          ]
+        }
+      },
+      "figures": {
+        "logical_qubits": {
+          "value": 6430,
+          "unit": "count",
+          "source": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/results.json#/logical/num_qubits"
+        },
+        "toffoli_count": {
+          "value": 2693430190,
+          "unit": "count",
+          "source": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/results.json#/logical/toffoli_count"
+        },
+        "physical_qubits": {
+          "value": 19248768,
+          "unit": "count",
+          "source": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/results.json#/physical/0/physical_qubits"
+        },
+        "runtime_seconds": {
+          "value": 26153.003,
+          "unit": "seconds",
+          "source": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/results.json#/physical/0/runtime_seconds"
+        },
+        "code_distance": {
+          "value": 27,
+          "unit": "count",
+          "source": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/results.json#/physical/0/code/distance"
+        }
+      },
+      "deviations_from_reported": [
+        {
+          "aspect": "Logical-qubit figure",
+          "reported": "The abstract and Table 1 give the expression 3n + 0.002n lg n but print no value (the notebook evaluates it at n = 2048); the only logical count printed at this size is the 226 x 63 board of Secs. 2.13-2.14, which includes factories and routing",
+          "used": "The peak qubit count of the built circuit, recorded in results.json but not compared",
+          "why": "The registry compares printed values with like quantities: the expression is not printed as a value, and the board is a layout, not the circuit's qubits. The peak is three registers (accumulator, work register, lookup output) of n + 2 c_pad qubits each, the c_exp exponent-window qubits, one carry for the reduced runway and the temporary qubits of the lookup's uncomputation; the notebook checks that sum. Most of the qubits above 3n are padding and runways, 3 x 2 c_pad, several times what the expression's 0.002n lg n term allows."
+        },
+        {
+          "aspect": "Toffoli count against the authors' script",
+          "reported": "2,698,295,530 Toffolis from estimate_costs.py at Table 3's parameters (Table 1 prints 2.7 billion)",
+          "used": "The Toffolis counted on the built circuit (results.json), a fraction of a percent fewer",
+          "why": "The notebook splits the difference and prints each part: the lookups and their uncomputation account for fewer Toffolis than the script counts, while the adders and the runway reductions and initialization, which the script leaves out, account for more. The lookup and adder parts come from the entries below on the lookup, the adder and the number of lookup additions."
+        },
+        {
+          "aspect": "Table lookup",
+          "reported": "QROM read with a Toffoli count of 2^(c_exp + c_mul), uncomputed by measurement-based uncomputation at about 2 sqrt(2^(c_exp + c_mul)) Toffolis (Sec. 2.5, Babbush et al. and Berry et al.); the script counts 2^10 - 1 = 1023 and 2 sqrt(1023), about 63.97",
+          "used": "The QDK's Select operation, a unary-iteration lookup with measurement-based uncomputation, counted on the circuit for each address size (the 10-bit counts are printed in the notebook)",
+          "why": "It implements the constructions the paper cites, and its count does not depend on the table contents. The lookup is one Toffoli cheaper than the script's figure and its uncomputation is noticeably cheaper; over all lookup additions this is the largest part of the difference from the script."
+        },
+        {
+          "aspect": "Adder",
+          "reported": "Cuccaro ripple-carry adder, 2n Toffolis for an n-bit addition (Sec. 2.5); the script counts 2(c_sep + c_pad) - 1 = 2123 per piece",
+          "used": "Cuccaro's adder modulo 2^m inside each runway piece, 2(m - 1) Toffolis, and a carry-out variant with 2m Toffolis for the runway reductions",
+          "why": "Additions inside a piece are modulo the piece's size by design (overflow is the deviation the paper bounds), so the top carry is not needed. One Toffoli fewer per piece per addition lowers the count, but the extra lookup additions below raise it by more, so in all the adders need more Toffolis than the script counts."
+        },
+        {
+          "aspect": "Number of lookup additions",
+          "reported": "The script counts ceil(n_e x 2 x (n + c_pad + 2) / (c_exp c_mul)) = ceil(505,964.16) = 505,965, a fractional number of windows",
+          "used": "The built circuit's whole windows, ceil(n_e / c_exp) exponent windows (the last one shorter) times 2 multiply-adds times ceil(bits / c_mul) factor windows",
+          "why": "A circuit has whole windows. Its factor register after the runway reduction of Fig. 3 has n + c_pad + 1 bits rather than the script's n + c_pad + 2, but both round up to the same number of factor windows, so that difference changes nothing; the circuit's few hundred extra additions (a fraction of a percent) come from rounding the windows up rather than counting fractions of them."
+        },
+        {
+          "aspect": "Padding length",
+          "reported": "c_pad = 2 lg n + lg n_e + delta_off (Secs. 2.8 and 3.1), without saying how it is rounded",
+          "used": "The sum rounded up to an integer, then delta_off added",
+          "why": "A qubit count must be an integer; rounding up keeps the deviation within the paper's bound. The authors' script rounds the same way."
+        },
+        {
+          "aspect": "Lookup tables and modulus in the full-size count",
+          "reported": "Tables precomputed from the actual modulus and exponentiation constants",
+          "used": "All-zero tables and the placeholder modulus 2^2047 + 1 when counting at full size; real tables in every simulation check",
+          "why": "The lookup's Toffoli count depends only on its address size, which the notebook confirms; the modulus enters only the initialization's constant additions, a negligible part of the count."
+        },
+        {
+          "aspect": "Algorithm used in the small checks",
+          "reported": "Ekerå-Håstad short discrete logarithm (Sec. 2.1)",
+          "used": "The same exponentiation circuit with the constants of Shor's order finding, and with random constants in the exact checks",
+          "why": "The construction does not depend on which classical constants are multiplied in (Sec. 2.1), and order finding has an ideal output distribution that can be computed for a small modulus."
+        },
+        {
+          "aspect": "Phase corrections when counting",
+          "reported": "Classically controlled phase shifts on each exponent qubit, combined into one shift whose cost the paper treats as negligible (Sec. 2.3)",
+          "used": "One generic rotation per exponent qubit when counting; the exact measured-outcome-dependent angles when simulating",
+          "why": "The counter cannot know the measurement outcomes, and outcome-dependent angles made its rotation count vary from run to run."
+        },
+        {
+          "aspect": "Initialization",
+          "reported": "Two registers prepared in the coset representation with oblivious carry runways, at negligible cost (Sec. 2.15), without a construction",
+          "used": "Each coset padding qubit controls adding a multiple of N and is uncomputed by a comparison; each runway is put in uniform superposition and subtracted from the piece above, top piece first",
+          "why": "The paper gives no construction. The notebook checks the measured failure rate of this initialization against an exact classical count; the cost is counted and is a negligible fraction of the total."
+        },
+        {
+          "aspect": "Counting method",
+          "reported": "Not applicable (the paper's counts come from formulas and its script)",
+          "used": "The count composed from the circuit with no exponent windows and with one window of each size, multiplied by the number of windows of each size",
+          "why": "Counting all windowed multiplications directly exhausted memory in the QDK's estimate caching. The notebook checks on three smaller instances that the composed count equals the direct count, with and without caching."
+        },
+        {
+          "aspect": "Parameter search",
+          "reported": "Window sizes, runway spacing, padding offset and code distances chosen by minimizing a skewed expected spacetime volume (Sec. 3.1)",
+          "used": "Table 3's chosen parameters, imposed",
+          "why": "The aim is to reproduce the costs of the configuration the paper reports. The authors' script, rerun in the notebook, selects the same configuration."
+        },
+        {
+          "aspect": "Level-1 code distance and layout, text against script",
+          "reported": "Table 3 and the title use level-1 distance 15 and the script's layout; the text's hand calculation uses 17, fifteen by eight factories and 113-patch-wide pieces of 63 rows (Secs. 2.10, 2.14)",
+          "used": "The script's model at 15 for the headline scenario; the text's layout at 17 for the secondary scenario",
+          "why": "The headline comes from the script, which specifies its layout in full (logical_factory_dimensions, board_logical_dimensions): 13 x 7 factories and pieces 99 patches wide and 62 rows tall, the script's 19.25 megaqubits. The text's layout is kept because it is the one the paper explains; at the same level-1 distance of 17 the script's formulas give fewer rows than the text's 63, and so fewer qubits than its 226 x 63 board (both printed in the notebook), because the text rounds the routing and register rows up."
+        },
+        {
+          "aspect": "Width of a runway piece in the text's layout",
+          "reported": "\"15 · 7 + 7 = 113 logical qubits\" (Sec. 2.10, p. 11)",
+          "used": "The stated width, one gap column more than the expression evaluates to",
+          "why": "The stated value matches the board size the paper uses elsewhere (Secs. 2.13-2.14) and the script's formula at level-1 distance 17, which adds a gap column at the edge."
+        },
+        {
+          "aspect": "Distillation error, text against script",
+          "reported": "Sec. 2.12 (p. 13) gives a total of 6.4% for about 3 billion CCZ states at level-1 distance 17 and level-2 distance 27, from the spreadsheet of the paper's Ref. [36]; the script computes the error per state with its own formula (compute_distillation_error), at Table 3's level-1 distance of 15",
+          "used": "The script's per-state error in the headline scenario; Sec. 2.12's ratio scaled to the circuit's Toffolis in the text's layout",
+          "why": "The text gives no per-state figure, so the secondary scenario scales the one stated total. That total is not consistent with the script: at the same level-1 distance of 17, the script's formula gives about a tenth of Sec. 2.12's figure (both printed in the notebook). The two scenarios also use different level-1 distances, and distillation error falls steeply with that distance: the text's layout, at 17, has a much lower distillation error than the headline scenario at Table 3's 15. That is why it ends with a lower retry risk than Table 3's 31%, despite its higher topological error."
+        },
+        {
+          "aspect": "Approximation error, text against script",
+          "reported": "The trace distance is at most 2 sqrt(deviation) (Sec. 2.9, p. 10); the script uses 4 sqrt(deviation) (compute_deviation_properties)",
+          "used": "4 sqrt(deviation) in the headline scenario, 2 sqrt(deviation) in the text's layout",
+          "why": "Each scenario follows its source. The term is below 1% in both."
+        },
+        {
+          "aspect": "Lookup time",
+          "reported": "1 µs · d/2 · 2^(c_exp + c_mul) per lookup and about 1 ms for the rest of a lookup addition (Sec. 2.11); the script times the lookup and its uncomputation at d/2 cycles per Toffoli",
+          "used": "d/2 cycles for each Toffoli of the circuit's own lookup (and, in the headline scenario, of its uncomputation), for each address size used",
+          "why": "The circuit's lookup has slightly fewer Toffolis than the round figure, and some lookups have smaller addresses. With the script's timing, the circuit's counts give a run slightly shorter than the script's 5.046 hours."
+        },
+        {
+          "aspect": "Runway reductions in the runtime",
+          "reported": "Not included in the runtime estimate",
+          "used": "Each reduction and its reversal timed as reaction-limited additions",
+          "why": "They are part of the built circuit; they add a few seconds to a run of several hours."
+        },
+        {
+          "aspect": "Estimator scenario",
+          "reported": "Gidney-Fowler CCZ factories with AutoCCZ fixups, a 10 µs reaction time, reaction-limited additions running in parallel runway pieces, and code-depth-limited lookups (Secs. 2.10-2.11)",
+          "used": "Magic state cultivation followed by the 8T-to-CCX factory, the estimator's own timing with 100 ns gates and 500 ns measurements and no reaction time, Toffolis executed one after another, and distances searched over the paper's range",
+          "why": "The same factory models as the other factoring record. The estimator has no model of the paper's CCZ factory; its Litinski (2019) and round-based distillation models are closer in kind, but with them it chooses the same distance and about the same qubit count (both printed in the notebook), because its layout's routing, not its factories, sets that count. It cannot express the paper's piecewise parallel additions, so its runtime is much longer. The scenario is used only for its choice of code distance.",
+          "references": [
+            {
+              "label": "Gidney, Shutty, and Jones (2024), magic state cultivation",
+              "url": "https://arxiv.org/abs/2409.17595"
+            }
+          ]
+        }
+      ],
+      "interpretation": {
+        "label": "consistent_with_caveats",
+        "statement": "The construction of Section 2, built as a circuit, computes modular exponentiations exactly on every small instance checked, keeps the phases that order finding needs, and at full size needs a fraction of a percent fewer Toffolis than the authors' script, a difference the notebook accounts for part by part. The authors' cost model, rebuilt as code, returns the script's outputs from the script's inputs; applied to the circuit's counts it gives the script's qubit count (by construction, since the layout depends only on the register sizes) and a time per run, retry risk and expected runtime within 1% of the script's 5.05 hours, 31% and 7.31 hours, which the paper rounds up to 20 million qubits and 8 hours. The text's simplified layout reproduces the paper's own hand estimate of about 23 million qubits. The QDK estimator independently chooses the same code distance; its qubit count is not comparable, and with Toffolis executed one after another its runtime is several times longer, which shows how much the runtime claim rests on the reaction-limited parallel additions."
+      },
+      "notes": [
+        "The authors' ancillary script estimate_costs.py is downloaded from arXiv at run time and checked against a pinned SHA-256 before it runs, so re-executing the notebook needs network access. Its outputs are printed in the notebook for comparison and are not part of results.json; script_model.py rebuilds its model without importing it.",
+        "The simulation checks are seeded, and each shot is a direct call so that the seed applies; re-executing the notebook reproduces results.json exactly.",
+        "The Q# circuit is in modexp.qs, the authors' cost model in script_model.py and the text's layout in physical_layout.py, next to the notebook; every constant carries its locator in the script or the paper."
+      ],
+      "results": {
+        "schema_version": "1.0",
+        "claim_id": "gidney-ekera-rsa2021",
+        "reproduction_id": "qsharp-modexp-qre-2026-11",
+        "generated_at": "2026-12-04T09:07:32+00:00",
+        "producer": {
+          "entrypoint": "notebook.ipynb",
+          "cell_tag": "results-export"
+        },
+        "tooling": {
+          "python": "3.10.22",
+          "packages": {
+            "qdk": "1.33.1",
+            "numpy": "2.2.6",
+            "pandas": "2.3.3",
+            "matplotlib": "3.10.9"
+          }
+        },
+        "inputs": {
+          "factoring": {
+            "kind": "rsa",
+            "modulus_bits": 2048,
+            "algorithm": "Ekerå–Håstad short discrete logarithm, one run; windowed modular exponentiation in the coset representation with oblivious carry runways",
+            "parameters": {
+              "n_e": 3029,
+              "c_exp": 5,
+              "c_mul": 5,
+              "c_sep": 1024,
+              "c_pad": 38,
+              "delta_off": 4,
+              "level1_distance_table3": 15,
+              "level2_distance_table3": 27,
+              "count_modulus": "2^2047 + 1 (placeholder; lookup tables are all zeros when counting)"
+            }
+          }
+        },
+        "logical": {
+          "num_qubits": 6430,
+          "t_count": 0,
+          "rotation_count": 3029,
+          "ccz_count": 2693430190,
+          "ccix_count": 0,
+          "measurement_count": 1580249027,
+          "toffoli_count": 2693430190
+        },
+        "physical": [
+          {
+            "scenario_id": "script-model-rebuilt",
+            "architecture": {
+              "physical_error_rate": 0.001,
+              "reaction_time_ns": 10000
+            },
+            "code": {
+              "family": "surface",
+              "distance": 27,
+              "distance_source": "imposed",
+              "cycle_time_ns": 1000
+            },
+            "factories": "28 CCZ factories (Gidney and Fowler), 13 x 7 logical patches each at level-1 distance 15 (estimate_costs.py, logical_factory_dimensions)",
+            "synthesis": "Toffolis as CCZ states converted to AutoCCZ states; reaction-limited ripple-carry additions in parallel runway pieces; lookups and their uncomputation at d/2 cycles per Toffoli (estimate_costs.py, estimate_algorithm_cost)",
+            "physical_qubits": 19248768,
+            "compute_qubits": 15253504,
+            "factory_qubits": 3995264,
+            "memory_qubits": 0,
+            "runtime_seconds": 26153.003,
+            "runtime_seconds_per_shot": 18076.458,
+            "error_budget": 0.31,
+            "achieved_error": 0.308819
+          },
+          {
+            "scenario_id": "text-layout-rebuilt",
+            "architecture": {
+              "physical_error_rate": 0.001,
+              "reaction_time_ns": 10000
+            },
+            "code": {
+              "family": "surface",
+              "distance": 27,
+              "distance_source": "imposed",
+              "cycle_time_ns": 1000
+            },
+            "factories": "28 CCZ factories (Gidney and Fowler), 15 x 8 logical patches each at level-1 distance 17 (Sec. 2.10)",
+            "synthesis": "Toffolis as CCZ states converted to AutoCCZ states; reaction-limited ripple-carry additions in parallel runway pieces; code-depth-limited lookups with double-access hallways (Secs. 2.10-2.11)",
+            "physical_qubits": 22325184,
+            "compute_qubits": 17056704,
+            "factory_qubits": 5268480,
+            "memory_qubits": 0,
+            "runtime_seconds": 24460.223,
+            "runtime_seconds_per_shot": 18228.204,
+            "error_budget": 0.31,
+            "achieved_error": 0.254782
+          },
+          {
+            "scenario_id": "qre-cultivation-ccx",
+            "architecture": {
+              "physical_error_rate": 0.001,
+              "gate_time_ns": 100,
+              "measurement_time_ns": 500
+            },
+            "code": {
+              "family": "surface",
+              "distance": 27,
+              "distance_source": "selected_by_tool",
+              "cycle_time_ns": 1000
+            },
+            "factories": "2×CCX",
+            "synthesis": "Toffolis as CCX magic states (PSSPC) from magic state cultivation and the GSJ24 8T-to-CCX factory; lattice surgery; Toffolis executed one after another",
+            "physical_qubits": 19099192,
+            "compute_qubits": 19069216,
+            "factory_qubits": 29976,
+            "memory_qubits": 0,
+            "runtime_seconds": 238233.853,
+            "runtime_seconds_per_shot": 218167.845,
+            "error_budget": 0.296434,
+            "achieved_error": 0.067819
+          }
+        ]
+      },
+      "run": {
+        "schema_version": "1.0",
+        "reproduction_id": "qsharp-modexp-qre-2026-11",
+        "executed_at": "2026-12-04T09:07:33+00:00",
+        "executed_by": {
+          "name": "Siya Mehta",
+          "github": "siyamehta12"
+        },
+        "host": {
+          "platform": "macOS-14.6-arm64-arm-64bit",
+          "machine": "arm64"
+        },
+        "duration_seconds": 216.7,
+        "python": "3.10.22",
+        "lockfile": "requirements.lock.txt",
+        "entrypoint": "notebook.ipynb",
+        "entrypoint_sha256": "c6f0c421afb89d1ac0cb8f16faffa15a5288ef53994a845543a97f8df4fab74e",
+        "results_sha256": "178219ac803b7f570daa3efba4b3fd2c59bedd9d698bd325aea05db6cb9ad6d9",
+        "lockfile_sha256": "e78e1bf72f4acfe569b837f112af22ec7c6b197d72eab3080b3c784989b6357d",
+        "command": "python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=3600 --ExecutePreprocessor.kernel_name=python3 --output executed.ipynb notebook.ipynb"
+      },
+      "artifacts": {
+        "code": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/notebook.ipynb",
+        "results": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/results.json",
+        "run": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/run.json",
+        "lockfile": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/requirements.lock.txt"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "aspect": "toffoli_count",
+      "unit": "count",
+      "reported": 2700000000,
+      "reproduced": 2693430190,
+      "ratio": 0.9976,
+      "reproduction_id": "qsharp-modexp-qre-2026-11"
+    },
+    {
+      "aspect": "physical_qubits",
+      "unit": "count",
+      "reported": 20000000,
+      "reproduced": 19248768,
+      "ratio": 0.9624,
+      "reproduction_id": "qsharp-modexp-qre-2026-11"
+    },
+    {
+      "aspect": "runtime_seconds",
+      "unit": "seconds",
+      "reported": 28800,
+      "reproduced": 26153.003,
+      "ratio": 0.9081,
+      "reproduction_id": "qsharp-modexp-qre-2026-11"
+    },
+    {
+      "aspect": "code_distance",
+      "unit": "count",
+      "reported": 27,
+      "reproduced": 27,
+      "ratio": 1.0,
+      "reproduction_id": "qsharp-modexp-qre-2026-11"
+    }
+  ],
+  "provenance": {
+    "build": {
+      "tool": "qacclaims",
+      "tool_version": "0.1.0"
+    },
+    "sources": [
+      {
+        "path": "claims/gidney-ekera-rsa2021/claim.yaml",
+        "sha256": "65875d81d69c18c5a54bd2e8eff8a79fc510df05e22956993cf3652eac806717"
+      },
+      {
+        "path": "claims/gidney-ekera-rsa2021/estimates/reported.yaml",
+        "sha256": "733bbd102b4a28f35d1ee9f242f14bfa130ba54799b6898b898430d35d3d8859"
+      },
+      {
+        "path": "claims/gidney-ekera-rsa2021/estimates/reproduction-qsharp-modexp-qre-2026-11.yaml",
+        "sha256": "a851dfda4b6d575e2ecd0661a063c6a68827bec49be61689fdf2b55d42e1317a"
+      },
+      {
+        "path": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/results.json",
+        "sha256": "178219ac803b7f570daa3efba4b3fd2c59bedd9d698bd325aea05db6cb9ad6d9"
+      },
+      {
+        "path": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/run.json",
+        "sha256": "3b871515664923639cc0fb489f64c35528550134a40e117f50aba8d5d3751bdc"
+      },
+      {
+        "path": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/notebook.ipynb",
+        "sha256": "c6f0c421afb89d1ac0cb8f16faffa15a5288ef53994a845543a97f8df4fab74e"
+      },
+      {
+        "path": "claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/requirements.lock.txt",
+        "sha256": "e78e1bf72f4acfe569b837f112af22ec7c6b197d72eab3080b3c784989b6357d"
+      },
+      {
+        "path": "claims/gidney-ekera-rsa2021/narrative.md",
+        "sha256": "93130a6b5e5c97b83fed9921d1cd0ade62b9955f18ae9f840fbfe6b603c96b67"
+      }
+    ]
+  },
+  "narrative_markdown": "# Reproducing the RSA-2048 resource estimate of Gidney and Ekerå (2021)\n\n*Siya Mehta, PlexTech, UC Berkeley.*\n*Numbers in this page are rendered from the claim record; the record's numbers come from the executed notebook in `reproductions/qsharp-modexp-qre-2026-11/`.*\n\n## The claim\n\n[Gidney and Ekerå (2021)](https://doi.org/10.22331/q-2021-04-15-433) estimate what it would take to break\nRSA-2048, the most widely used RSA key size, with Shor-type\nalgorithms on an error-corrected quantum computer. Read literally, the paper claims:\n\n> A 2048-bit RSA integer could be factored in about 8 hours with about 20 million noisy qubits.\n\nTwo layers of numbers sit behind that sentence.\n\n**Logical counts.** Almost all of the work is one modular exponentiation. The paper makes it cheap by\ncombining several techniques: Ekerå and Håstad's variant of Shor's algorithm, which needs fewer\nmultiplications; windowed arithmetic, which turns many controlled additions into a few table lookups\nfollowed by additions; the coset representation of modular integers, which lets cheap non-modular adders\ndo modular arithmetic approximately; and oblivious carry runways, which split each register into pieces\nthat are added in parallel. The paper reports about 2.7 × 10⁹\nToffoli gates per run (Table 1). For the number of logical qubits it gives only an expression,\n$3n + 0.002\\,n \\lg n$, and no value at this size, so this record does not compare logical qubits.\n\n**Physical resources.** The paper assumes a planar grid of qubits with nearest-neighbour connectivity, a\nphysical gate error rate of 1 × 10⁻³, a surface-code\ncycle of 1 × 10⁻⁶ s, and a reaction time of\n1 × 10⁻⁵ s for the control system to decode a measurement and\nact on it. It lays the computation out with Gidney–Fowler CCZ factories feeding ripple-carry additions\nthat are limited by that reaction time, uses distance-27\nsurface-code patches, and accepts a retry risk of 0.31 per run\n(Table 3). Including repeated runs, it arrives at about 20 million\nphysical qubits and about 8 hours (title).\n\n## What QAC did\n\nWe built the modular exponentiation of the paper's Section 2 as a circuit in Q#, the programming language of\nthe [QDK](https://github.com/microsoft/qdk) (version 1.33.1), and\ncosted it ourselves rather than evaluating the paper's formulas. The\n[executed notebook](https://github.com/QuantumApplicationsCenter/qac-claims/blob/main/claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/notebook.ipynb)\nwalks through every step.\n\n**The circuit.** Each register is stored in runway pieces with coset padding at the top. Each windowed\nmultiplication is two multiply-adds and a swap. Each multiply-add looks up a precomputed multiple of a\nconstant, addressed by a window of exponent bits and a window of the other register's bits, adds it into\nevery piece of the target in parallel with Cuccaro's ripple-carry adder, and uncomputes the lookup by\nmeasurement. The exponent is read out by the semi-classical Fourier transform, a few qubits at a time.\n\n**Checking it.** On small instances the notebook checks the adders on random inputs, and the whole\nexponentiation exactly against modular powers, with one, two and three runway pieces. It checks that\npreparing the padding and runways in superposition fails exactly as often as an exhaustive classical count\npredicts; with tiny paddings that is often, which is the approximation the paper bounds. And it runs order\nfinding end to end: the measured frequencies land on the peaks of the ideal distribution, so the arithmetic\nkeeps the phases that Shor's algorithm needs.\n\n**Logical counts.** With Table 3's parameters ($n_e$ = 3,029\nexponent qubits, windows of 5 and\n5 bits, runways every\n1,024 bits, padding of\n38 bits), the circuit needs\n2.69 × 10⁹ Toffoli gates per run, a ratio of\n1.00× to the paper's figure, and\n6,430 logical qubits at its peak. As a cross-check, the\nnotebook also downloads the authors' own cost script from arXiv and reruns it: its parameter search selects\nexactly Table 3's configuration, and the circuit needs a fraction of a percent fewer Toffolis than the script counts. The\nnotebook accounts for that difference part by part: the circuit's lookup uncomputation is cheaper, its\nadders are one Toffoli shorter per piece, it has slightly more lookup additions because it uses whole\nwindows, and it includes runway reductions and an initialization that the script leaves out.\n\nThe circuit's peak of 6,430 logical qubits is three\nregisters of $n + 2c_\\text{pad}$ qubits, the exponent window, one runway carry and the lookup's temporary\nqubits. It sits above the expression $3n + 0.002\\,n \\lg n$ mostly because of the padding and runways.\n\n**Physical resources.** The headline figures come from the authors' script (Sec. 2.14 says so), so we\nrebuilt its cost model as code, each formula tied to the script function it comes from, and applied it to\nthe circuit's own counts. Its layout sizes the CCZ factories at Table 3's level-1 distance of\n15, places enough of them beside each runway piece to\nkeep up with additions limited by the reaction time, and stacks the registers above them. Its timing charges\neach lookup addition one reaction time per Toffoli of a piece's adder and half a code depth per Toffoli of\nthe lookup. Its retry risk combines failures from the surface code, the factories, the approximation and\npost-processing. Fed the script's own inputs, the rebuilt model returns the script's outputs; fed the\ncircuit's counts, it gives 19.25 million physical qubits\n(19,248,768),\n5 hours per run, and\n7.3 hours expected including repeated runs, with a retry\nrisk close to Table 3's.\n\nWe also rebuilt the simpler layout the text works through by hand (Secs. 2.10–2.14), at a level-1 distance\nof 17. It gives 22.33 million physical qubits, the\npaper's own hand estimate, which Sec. 2.14 prints as about 23 million. Finally, the QDK resource estimator,\ngiven the same counts and left to choose, picks distance-27\npatches, as Table 3 does.\n\n## How to read the comparison\n\nThe Toffoli count compares the same construction at the same parameters, and it agrees closely\n(1.00×). The physical ratios\n(0.96× for physical qubits and\n0.91× for runtime) are mostly rounding: the script's\n19.25 million qubits and 7.31 expected hours are printed as 20 million and 8 hours. They are not\nindependent confirmations of equal weight. The qubit count follows from the script's layout formulas and\nthe register sizes alone, so it would come out the same for any circuit with these registers; what the\ncircuit's counts decide is the time per run and the retry risk, which land within 1% of the script's.\n\nThe text's own layout lands above the headline for the reason the paper gives in Sec. 2.14: it is a\nsimplified hand calculation at a larger level-1 distance. Its retry risk is lower than Table 3's, not higher:\ndistillation error falls steeply with the level-1 distance, and at 17 it is much lower than the headline\nmodel's at Table 3's 15, which outweighs the layout's higher topological error. (Sec. 2.12's figure at 17 is\nitself about ten times what the script's formula gives at that distance; the record notes the disagreement.)\n\nThe estimator's figures show which assumptions carry the claim. It picks the same code distance, but its\nruntime is far longer, 2.8 days, because it executes\nthe Toffolis one after another and has no notion of the reaction-limited additions that run in parallel\nrunway pieces. Its qubit count, 19.1 million, is close to\nthe headline only by coincidence: its layout roughly doubles the logical qubits for routing, and its\nfactories are a fraction of a percent of the total. The paper's\n8 hours is a property of its architecture, not just of the gate\ncount.\n\n## What this does not show, and what comes next\n\n- The qubit count is not an independent check of the layout: it uses the script's footprint formulas, which\n  depend only on the register sizes.\n- The CCZ factory is not rebuilt or simulated; its size and error per state come from the script's formulas,\n  which follow the spreadsheet of Gidney and Fowler (2019), and the text's own distillation figure disagrees\n  with them by about a factor of ten.\n- The full-size circuit is counted, not simulated. The order-finding check uses a small modulus and a single\n  runway piece, so the runways are checked only on computational basis states.\n- No logical-qubit comparison is made, because the paper prints only an asymptotic expression.\n- A natural next step is to build the CCZ factory of the paper's Refs. 36 and 37 and check its footprint and\n  error per state against the script's formulas.\n\n## Reproducing this result\n\nThe [notebook](https://github.com/QuantumApplicationsCenter/qac-claims/blob/main/claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/notebook.ipynb)\nruns in about 217 seconds on a laptop, in the environment pinned by\n`requirements.lock.txt` (Python 3.10.22). It downloads the authors'\nscript from arXiv, so it needs network access. From a checkout of this repository:\n\n```bash\npython3.10 -m venv .venv && source .venv/bin/activate\npip install -r claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11/requirements.lock.txt\npip install -e \".[execute]\"\nqacclaims execute claims/gidney-ekera-rsa2021/reproductions/qsharp-modexp-qre-2026-11\n```\n\nThe last command re-executes the notebook and reports any difference from the committed `results.json`.\n"
+}

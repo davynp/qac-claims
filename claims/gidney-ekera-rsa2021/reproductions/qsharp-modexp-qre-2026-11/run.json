@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "reproduction_id": "qsharp-modexp-qre-2026-11",
+  "executed_at": "2026-12-04T09:07:33+00:00",
+  "executed_by": {
+    "name": "Siya Mehta",
+    "github": "siyamehta12"
+  },
+  "host": {
+    "platform": "macOS-14.6-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "duration_seconds": 216.7,
+  "python": "3.10.22",
+  "lockfile": "requirements.lock.txt",
+  "entrypoint": "notebook.ipynb",
+  "entrypoint_sha256": "c6f0c421afb89d1ac0cb8f16faffa15a5288ef53994a845543a97f8df4fab74e",
+  "results_sha256": "178219ac803b7f570daa3efba4b3fd2c59bedd9d698bd325aea05db6cb9ad6d9",
+  "lockfile_sha256": "e78e1bf72f4acfe569b837f112af22ec7c6b197d72eab3080b3c784989b6357d",
+  "command": "python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=3600 --ExecutePreprocessor.kernel_name=python3 --output executed.ipynb notebook.ipynb"
+}
